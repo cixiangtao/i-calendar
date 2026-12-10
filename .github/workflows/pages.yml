@@ -9,7 +9,11 @@ on:
       - 'apps/calendar/src/Website.tsx'
       - 'apps/calendar/src/website.css'
       - 'apps/calendar/src/AmbientOrbit.tsx'
+      - 'apps/calendar/vite.config.ts'
+      - 'apps/calendar/website-seo.ts'
       - 'docs/images/macos-showcase*.webp'
+      - 'docs/images/web-calendar.webp'
+      - 'release/config.json'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +39,9 @@ jobs:
           corepack enable
           corepack install
       - run: pnpm install --frozen-lockfile
-      - run: pnpm run check
+      - run: pnpm run check:source
+      - run: pnpm run build:core
+      - run: pnpm run build:web --mode website
       - name: 写入官网提交号
         run: printf '%s\n' "$GITHUB_SHA" > apps/calendar/dist/site-revision.txt
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4

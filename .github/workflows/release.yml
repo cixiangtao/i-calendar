@@ -189,7 +189,9 @@ jobs:
           corepack enable
           corepack install
           pnpm install --frozen-lockfile
-          pnpm run build:web
+      - name: 构建官网产物
+        if: ${{ !inputs.local_smoke_sha256 }}
+        run: pnpm run build:web --mode website
       - name: 核对已在本机验收的安装包 SHA-256
         if: ${{ inputs.local_smoke_sha256 }}
         env:

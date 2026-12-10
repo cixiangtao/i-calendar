@@ -7,6 +7,7 @@ import { defineConfig } from 'vite';
 
 import { calendarThemeDefaults } from '../../scripts/theme-css.js';
 import calendarTailwind from '../../tailwind.config.ts';
+import { websiteSeo } from './website-seo.js';
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const nativeHost = process.env.TAURI_DEV_HOST;
@@ -14,7 +15,7 @@ const nativeHost = process.env.TAURI_DEV_HOST;
 export default defineConfig({
   root: source('.'),
   base: process.env.I_CALENDAR_BASE ?? './',
-  plugins: [react()],
+  plugins: [react(), websiteSeo()],
   css: {
     postcss: {
       plugins: [
